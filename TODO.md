@@ -1,19 +1,9 @@
 <h1>
     <img src="md_images/logo.png" align="left" height="108">
-    SecuroSurf
+    TODO
 </h1>
 
-<p><b>TODO & Changelog</b></p>
-
-------------------------------------------------------------------------------------------------------------------------
-
-**Jump to:** 🔹 [TODO](#todo) 🔹 [Changelog](#changelog)
-
-------------------------------------------------------------------------------------------------------------------------
-
-## TODO
-
-_What's cooking? Let me know._
+<p><b>What's cooking? Let me know.</b></p>
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -107,10 +97,3 @@ For performance and for the updated WinDivert bindings.
 
 ⚪ **Update PyDivert**<br>
 TBD
-
-------------------------------------------------------------------------------------------------------------------------
-
-## Changelog
-
-### 🔹 SecuroSurf 1.0
-Legendary experimental version that was never made available to download.
