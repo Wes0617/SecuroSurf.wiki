@@ -1,27 +1,41 @@
-<h1>
-    <img src="md_images/logo.png" align="left" height="108">
-    TODO
-</h1>
+<img src="md_images/logo.png" align="right" height="108">
 
-<p><b>What's cooking? Let me know.</b></p>
+## 🔹 SecuroSurf 2.0
 
-------------------------------------------------------------------------------------------------------------------------
+✔️ **Implement the basic firewall functionality**<br>
+Implement a basic JSON-defined allow-list of IPs. Also add an option to include all LAN IPs, ie 192.168.0.0/16. If
+this option is not enabled, individual LAN IPs can be allowlisted like other IPs.
 
-### 🔹 SecuroSurf 2.0
+✔️ **Implement T2 recognition and throttling**<br>
+T2 gaming servers appear to be used as mediators for matchmaking, but also as proxy for players that can't connect in a
+p2p fashion. For example, if you block a cheater's IP, they will be automatically switched to a T2 tunneled connection,
+which you need to block as well if you want to get rid of the cheater. But, T2 gaming servers cannot be fully blocked,
+not if you want friends to play with you. Therefore, only allow a limited amount of traffic from them, which should give
+your friends a window to connect to your lobby, but keep any stranger attempting full-blown connections out. Recognize
+T2 gaming servers by the small size of packets (currently 12 and 18 bytes). This functionality has precedence over
+the allow-list; if disabled, the allow-list must block the packet (unless the IP is allowed, that is).
 
-✔️ **Implement the basic firewall functionality**
+✔️ **Implement local crews and built-in session configurations**
+Session configurations such as the allow-list or the T2 throttling, are defined with JSON files kept in the
+application's folder. Custom configurations (i.e. "crews") should be allowed as well as built-in configurations (i.e.
+"Solo"). These JSON files should contain the parameters for the firewall, but also meta-parameters such as the
+update frequency.
 
-✔️ **Implement T2 recognition and throttling**
+✔️ **Implement telemetry window**<br>
+The telemetry window displays the traffic as it's handled by the firewall. Packets coming from the same IP must be
+grouped, e.g. "12x packets coming from 123.123.123.123" must show in a single line rather than 12. Figure out how to
+group contiguous packets as appropriate.
 
-✔️ **Implement telemetry window**
+✔️ **Implement remote crews**<br>
+Except for the fact that the JSON is fetched from a URL rather than from a local file, remote crews should be identical
+to local crews. The content of the JSON must be obfuscated.
 
-✔️ **Implement local crews**
+✔️ **Implement status frames**<br>
+Status frames should give an idea about what the application is doing, and to help solve problems. Things such as
+informing the user that the program has attempted to refresh the session configuration from the source, whether that has
+been a successful operation, how long before the next attempt, etc.  
 
-✔️ **Implement remote crews**
-
-✔️ **Implement status frames**
-
-⚪ **Add "wait N seconds before joining the crew" message**<br>
+✔️ **Add "wait N seconds before joining the crew" message** (related to the previous entry)<br>
 This simple functionality should help users avoid the "Player no longer in session" errors, when they try to connect to
 their mates before their firewall could be updated with the new IP. Roughly speaking, the firewall requires
 "update_frequency" seconds to update for everybody, so the user should wait "update_frequency" seconds before joining an
@@ -31,10 +45,11 @@ request of the remote crew session configuration came from a different IP than t
 should be played (optionally?) when the message is shown. 
 
 ⚪ **Implement session lock and Dynamic mode**
+TBD
 
 ------------------------------------------------------------------------------------------------------------------------
 
-### 🔹 SecuroSurf 2.1
+## 🔹 SecuroSurf 2.1
 
 ⚪ **JSON user-settings**<br>
 A simple JSON registry for miscellaneous user-specific configurations.
@@ -46,7 +61,7 @@ file.
 
 ------------------------------------------------------------------------------------------------------------------------
 
-### 🔹 SecuroSurf 2.2
+## 🔹 SecuroSurf 2.2
 
 ⚪ **Active lobbies list**<br>
 When selecting a remote crew, the list of the active lobbies for that crew should be displayed. This should give the
@@ -57,14 +72,14 @@ assume that the player is friends with everybody in the crew, so people should b
 
 ------------------------------------------------------------------------------------------------------------------------
 
-### 🔹 SecuroSurf 2.3
+## 🔹 SecuroSurf 2.3
 
 ⚪ **Implement manual disconnect of non-firewalled users.**<br>
 TBD
 
 ------------------------------------------------------------------------------------------------------------------------
 
-### 🔹 Minor improvements
+## 🔹 Minor improvements
 
 ⚪ **Set and remember refresh rate (depends on "JSON user-settings")**<br>
 Given how lightweight the app is, this is only going to benefit people that leave GTA running on their laptops
@@ -87,7 +102,7 @@ TBD
 
 ------------------------------------------------------------------------------------------------------------------------
 
-### 🔹 Future versions
+## 🔹 Future versions
 
 ⚪ **Switch to a better GUI toolkit. Possibly [libui](https://github.com/libui-ng/libui-ng). Any suggestions?**<br>
 TBD
