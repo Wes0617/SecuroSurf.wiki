@@ -44,6 +44,13 @@ some flag indicating that the firewall app should show the message to the user. 
 request of the remote crew session configuration came from a different IP than the one previously known. A bell sound
 should be played (optionally?) when the message is shown. 
 
+✔️ **Implement strangers throttling**<br>
+Allow a minimal amount of packets (mostly matchmaking requests) from strangers. Blocking all packets is still also a
+possibility and sometimes a necessity (ie for crews that are frequently under attack), but doing that might cause
+unforeseen issues in the long run, so it is better if it's avoided by default. The idea is to block the connection after
+the matchmaking process has been completed, not prevent it altogether. Like with T2 throttling, this is done with
+simple heuristics, e.g. "only allow 30 packets in a 60 seconds window".
+
 ⚪ **Implement session lock and Dynamic mode**
 TBD
 
