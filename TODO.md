@@ -48,11 +48,17 @@ should be played (optionally?) when the message is shown.
 Allow a minimal amount of packets (mostly matchmaking requests) from strangers. Blocking all packets is still also a
 possibility and sometimes a necessity (ie for crews that are frequently under attack), but doing that might cause
 unforeseen issues in the long run, so it is better if it's avoided by default. The idea is to block the connection after
-the matchmaking process has been completed, not prevent it altogether. Like with T2 throttling, this is done with
-simple heuristics, e.g. "only allow 30 packets in a 60 seconds window".
+the matchmaking process has completed, not prevent it altogether. Like with T2 throttling, this is done with simple
+heuristics, e.g. "only allow 30 packets in a 60 seconds window".
 
-⚪ **Implement session lock and Dynamic mode**
+⚪ **Implement session lock and Dynamic mode**<br>
 TBD
+
+⚪ **Add transfer rate in the telemetry window**<br>
+Also sort the columns; the packet count would be more useful if it were on the right of the table.
+
+⚪ **T2 heartbeats must be throttled together with other T2 packets**<br>
+Otherwise the game is led to believe that a connection is possible. 
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -66,28 +72,6 @@ T2 servers are currently recognized by the small packet sizes. However, this is 
 cause problems in the future. Therefore, it should be allowed to override the T2 server IPs In the user's configuration
 file. 
 
-------------------------------------------------------------------------------------------------------------------------
-
-## 🔹 SecuroSurf 2.2
-
-⚪ **Active lobbies list**<br>
-When selecting a remote crew, the list of the active lobbies for that crew should be displayed. This should give the
-user an idea of where the crew is currently gathering, so that they can join the correct lobby instead of accidentally
-joining someone that is busy in a heist. Clicking on a lobby should show the last known list of people in it. We can't
-assume that the player is friends with everybody in the crew, so people should be allowed to highlight specific names
-(basically "mark as friend") so that they can join them in the future. Maybe a user search could be useful as well.
-
-------------------------------------------------------------------------------------------------------------------------
-
-## 🔹 SecuroSurf 2.3
-
-⚪ **Implement manual disconnect of non-firewalled users.**<br>
-TBD
-
-------------------------------------------------------------------------------------------------------------------------
-
-## 🔹 Minor improvements
-
 ⚪ **Set and remember refresh rate (depends on "JSON user-settings")**<br>
 Given how lightweight the app is, this is only going to benefit people that leave GTA running on their laptops
 overnight, or people that really care about saving every penny of electric power (I do respect that). On the other hand
@@ -95,24 +79,34 @@ though, this should be very easy to implement when the JSON user-configurations 
 So why not? Naturally this could be implemented without the JSON bit, but having to set the value every time the app is
 started is not nice.
 
-⚪ **Remember window position (depends on "JSON user-settings")**<br>
-TBD
-
 ⚪ **Add notifications, e.g. play bell sound when people join or leave (depends on "JSON user-settings")**<br>
 TBD
 
 ⚪ **Custom enable-telemetry setting (depends on "JSON user-settings").**<br>
 E.g. always enabled, disabled if minimized, always disabled.
 
-⚪ **Add transfer rate in the telemetry window**<br>
-TBD
+------------------------------------------------------------------------------------------------------------------------
+
+## 🔹 SecuroSurf 3.0
+
+⚪ **Switch to tkinter-ttk**<br>
+PySimpleGUI is very bad.
+
+⚪ **Crew's lobbies and players**<br>
+This section is covered in a separate file: [TODO-lobbies-and-players.md](TODO-details/TODO-lobbies-and-players.md).
+
+------------------------------------------------------------------------------------------------------------------------
+
+## 🔹 Ideas
+
+⚪ **Access queues**<br>
+Multiple crew members accessing a lobby at the same time will trigger the T2 packets throttling, which may result in
+tunneled connections through crew mates. This must verified. If that is the case, it is obviously not ideal, as tunneled
+connections have more latency. A solution to this might be an access queue, where users are allowed in one by one.
 
 ------------------------------------------------------------------------------------------------------------------------
 
 ## 🔹 Future versions
-
-⚪ **Switch to a better GUI toolkit. Possibly [libui](https://github.com/libui-ng/libui-ng). Any suggestions?**<br>
-TBD
 
 ⚪ **Port the project to Rust**<br>
 For performance and for the updated WinDivert bindings.
